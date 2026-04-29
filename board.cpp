@@ -14,7 +14,7 @@ bool Board::loadFromInput(const std::string& input) {
         return false;
     }
     for (char c : input) {
-        if (!std::isdigit(c)) {
+        if (!std::isdigit(static_cast<unsigned char>(c))) {
             std::cerr << "Error: Only digits 0-9 are allowed" << std::endl;
             return false;
         }
