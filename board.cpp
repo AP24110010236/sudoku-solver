@@ -21,6 +21,21 @@ bool Board::loadFromInput(const std::string& input) {
     }
     for (int i = 0; i < 81; i++)
         grid[i / 9][i % 9] = input[i] - '0';
+
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            if (grid[i][j] != 0) {
+                int val = grid[i][j];
+                grid[i][j] = 0;
+                if (!isValid(i, j, val)) {
+                    std::cerr << "Error: Invalid puzzle — duplicate value in row, column, or box" << std::endl;
+                    grid[i][j] = val;
+                    return false;
+                }
+                grid[i][j] = val;
+            }
+        }
+    }
     return true;
 }
 
